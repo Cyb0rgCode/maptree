@@ -1,0 +1,425 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1f2933;
+  --muted: #6b7280;
+  --accent: #2e7d32;
+  --accent-dark: #1b5e20;
+  --accent-light: #e8f5e9;
+  --border: #e2e8f0;
+  --panel-bg: #f8faf8;
+  --menu-bg: #f0f7f0;
+  --score-high: #2e7d32;
+  --score-mid: #f59e0b;
+  --score-low: #dc2626;
+  --track: #e5e7eb;
+  --form-w: 220px;
+  --input-bg: #ffffff;
+  --card-shadow: 0 1px 4px rgba(0,0,0,.05);
+  --err-bg: #fef2f2;
+  --err-fg: #b91c1c;
+  --err-border: #fecaca;
+}
+
+html[data-theme="dark"] {
+  --bg: #0d1117;
+  --fg: #e2e8f0;
+  --muted: #8b9ab0;
+  --accent: #4ade80;
+  --accent-dark: #86efac;
+  --accent-light: #14532d;
+  --border: #1e2d3d;
+  --panel-bg: #090e18;
+  --menu-bg: #0b1a0f;
+  --score-high: #4ade80;
+  --score-mid: #fbbf24;
+  --score-low: #f87171;
+  --track: #1e293b;
+  --input-bg: #1a2235;
+  --card-shadow: 0 1px 6px rgba(0,0,0,.4);
+  --err-bg: #2d1515;
+  --err-fg: #f87171;
+  --err-border: #7f1d1d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+/* ── Two-column layout ───────────────────────────────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: var(--form-w) 1fr;
+  height: 100vh;
+}
+
+/* ── Left form panel ─────────────────────────────────────────────────────────── */
+.form-panel {
+  background: var(--panel-bg);
+  border-right: 1px solid var(--border);
+  height: 100vh;
+  overflow-y: auto;
+  padding: 12px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+h1 { font-size: 15px; }
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 2px;
+}
+
+#form label {
+  display: block;
+  margin-top: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+#form input[type="text"],
+#form input[type="number"],
+#form select {
+  width: 100%;
+  margin-top: 3px;
+  padding: 6px 7px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--fg);
+  background: var(--input-bg);
+}
+
+#maxLabel { text-transform: none; font-size: 11px; font-weight: 600; color: var(--muted); }
+input[type="range"] { width: 100%; margin-top: 4px; accent-color: var(--accent); }
+
+#go {
+  width: 100%;
+  margin-top: 14px;
+  padding: 9px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#go:hover { background: var(--accent-dark); }
+#go:disabled { opacity: .6; cursor: default; }
+
+.status {
+  margin-top: 10px;
+  padding: 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
+  word-break: break-word;
+}
+.status.error { color: var(--err-fg); background: var(--err-bg); border-color: var(--err-border); }
+.hidden { display: none !important; }
+
+/* Progress log — scrollable mini terminal */
+.progress-log {
+  margin-top: 8px;
+  padding: 7px 8px;
+  background: #1a1a2e;
+  color: #a3e635;
+  border-radius: 7px;
+  font-size: 10px;
+  font-family: "Courier New", monospace;
+  max-height: 180px;
+  overflow-y: auto;
+  line-height: 1.6;
+  word-break: break-word;
+  flex-shrink: 0;
+}
+.progress-log .log-line { border-bottom: 1px solid #1e293b; padding: 1px 0; }
+.progress-log .log-line:last-child { border-bottom: none; }
+
+/* ── Right results panel ─────────────────────────────────────────────────────── */
+.results-panel {
+  height: 100vh;
+  overflow-y: auto;
+  padding: 14px 16px 24px;
+  background: var(--bg);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70vh;
+  text-align: center;
+  color: var(--muted);
+  gap: 12px;
+}
+.empty-icon { font-size: 48px; }
+.empty-state p { font-size: 13px; line-height: 1.7; max-width: 300px; }
+
+/* ── Result card ─────────────────────────────────────────────────────────────── */
+.rec {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--input-bg);
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+/* Top header: rank + name + score */
+.rec-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 6px;
+}
+
+.rank-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.rank-badge.gold   { background: #b45309; }
+.rank-badge.silver { background: #6b7280; }
+.rank-badge.bronze { background: #92400e; }
+
+.rec-name-row { flex: 1; min-width: 0; }
+.rec-name { font-weight: 700; font-size: 15px; }
+.rec-sub  { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.rec-rating { color: var(--accent-dark); font-weight: 600; }
+
+.score-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--accent-light);
+  border-radius: 10px;
+  padding: 5px 10px;
+  flex-shrink: 0;
+}
+.score-num { font-size: 22px; font-weight: 900; line-height: 1; color: var(--accent-dark); }
+.score-denom { font-size: 9px; color: var(--muted); font-weight: 700; }
+
+/* Score bars — 5-column grid */
+.score-bars {
+  display: grid;
+  grid-template-columns: 90px 1fr 28px;
+  row-gap: 4px;
+  column-gap: 8px;
+  align-items: center;
+  padding: 8px 14px 6px;
+}
+.bar-label { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.bar-track { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.bar-fill  { height: 100%; border-radius: 3px; }
+.bar-val   { font-size: 11px; font-weight: 700; text-align: right; }
+
+/* Meta: category · price */
+.rec-meta { font-size: 11px; color: var(--muted); padding: 0 14px 6px; }
+
+/* Why */
+.rec-why { padding: 4px 14px 8px; font-size: 13px; line-height: 1.6; }
+
+/* Hours + address */
+.rec-detail {
+  padding: 0 14px 8px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  border-top: 1px solid var(--border);
+  padding-top: 7px;
+}
+
+/* ── Menu — expanded by default in side panel ──────────────────────────────── */
+.menu-wrap {
+  border-top: 1px solid var(--border);
+}
+
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--menu-bg);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  cursor: pointer;
+  user-select: none;
+}
+.menu-header:hover { background: #dcedc8; }
+.menu-arrow { transition: transform .18s; display: inline-block; }
+.menu-header.collapsed .menu-arrow { transform: rotate(-90deg); }
+
+.menu-body { padding: 8px 14px 12px; background: var(--menu-bg); }
+.menu-body.hidden { display: none; }
+
+.menu-section-title {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin: 10px 0 5px;
+}
+.menu-section-title:first-child { margin-top: 2px; }
+
+.menu-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.menu-item:last-child { border-bottom: none; }
+
+.item-name  { flex: 1; }
+.item-desc  { font-size: 10px; color: var(--muted); margin-left: 4px; }
+.item-note  {
+  font-size: 10px;
+  color: var(--accent-dark);
+  background: var(--accent-light);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.item-price {
+  font-weight: 700;
+  color: var(--accent-dark);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Matched / highlighted menu item ─────────────────────────────────────── */
+.menu-item.matched {
+  background: #fffde7;
+  border-radius: 5px;
+  padding-left: 6px;
+  padding-right: 6px;
+  border-bottom-color: #f9e900;
+}
+.menu-item.matched .item-name { font-weight: 700; }
+.menu-item.matched .item-price { color: #b45309; }
+html[data-theme="dark"] .menu-item.matched {
+  background: #2d2600;
+  border-bottom-color: #5a4600;
+}
+html[data-theme="dark"] .menu-item.matched .item-price { color: #fbbf24; }
+
+/* ── Menu filter banners ──────────────────────────────────────────────────── */
+.menu-banner {
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+.menu-banner.filter-hit {
+  background: #f0fdf4;
+  color: #15803d;
+}
+.menu-banner.filter-miss {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.menu-banner.no-menu {
+  background: var(--panel-bg);
+  color: var(--muted);
+  font-weight: 400;
+  font-style: italic;
+}
+html[data-theme="dark"] .menu-banner.filter-hit  { background: #052e16; color: #4ade80; }
+html[data-theme="dark"] .menu-banner.filter-miss { background: #2d1515; color: #f87171; }
+
+/* match count chip in menu header */
+.match-count {
+  color: var(--accent-dark);
+  font-weight: 700;
+  background: var(--accent-light);
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 11px;
+}
+
+/* Maps link */
+.maps-link {
+  display: block;
+  text-align: center;
+  padding: 9px;
+  border-top: 1px solid var(--border);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+.maps-link:hover { background: var(--accent-light); }
+
+/* ── Dark mode extras ────────────────────────────────────────────────────────── */
+/* select arrow color fix — browsers use system colour by default */
+html[data-theme="dark"] select {
+  color-scheme: dark;
+}
+
+/* go button: keep white text but darken the hover */
+html[data-theme="dark"] #go { color: #0d1117; }
+html[data-theme="dark"] #go:hover { background: #86efac; }
+
+/* rank badge text stays dark regardless of accent colour change */
+html[data-theme="dark"] .rank-badge { color: #0d1117; }
+
+/* progress log same terminal look, slightly adjusted */
+html[data-theme="dark"] .progress-log {
+  background: #050d14;
+  color: #4ade80;
+}
+html[data-theme="dark"] .progress-log .log-line {
+  border-color: #0d2137;
+}
+
+/* theme toggle glyph */
+.theme-btn {
+  background: none;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 2px;
+  line-height: 1;
+}

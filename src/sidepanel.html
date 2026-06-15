@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="sidepanel.css" />
+    <title>MapTree</title>
+  </head>
+  <body>
+    <div class="layout">
+
+      <!-- ── Left: form + status ───────────────────────────────────────── -->
+      <aside class="form-panel">
+        <header>
+          <h1>🌳 MapTree</h1>
+          <div style="display:flex;gap:4px;align-items:center">
+            <button id="themeToggle" class="theme-btn" title="Toggle dark mode">🌙</button>
+            <button id="openOptions" class="icon-btn" title="Settings">⚙️</button>
+          </div>
+        </header>
+
+        <form id="form">
+          <label>Friends (incl. you)
+            <input type="number" id="friends" min="1" value="4" />
+          </label>
+
+          <label>Location
+            <input type="text" id="location" placeholder="Tunis Lac 2, Paris 11e… (blank = near me)" />
+          </label>
+
+          <label>Activity
+            <select id="activity">
+              <option value="restaurant">🍽 Restaurant</option>
+              <option value="café play cards board games">☕ Café + cards / games</option>
+              <option value="café chill">☕ Café / chill</option>
+              <option value="bar drinks">🍹 Bar / drinks</option>
+              <option value="any fun place">🎉 Anything fun</option>
+            </select>
+          </label>
+
+          <label>Food / preferences
+            <input type="text" id="food" placeholder="pizza, vegetarian, quiet, rooftop…" />
+          </label>
+
+          <label>Budget
+            <select id="price">
+              <option value="">Any</option>
+              <option value="cheap ($)">$ Cheap</option>
+              <option value="mid-range ($$)">$$ Mid</option>
+              <option value="upscale ($$$)">$$$ Upscale</option>
+            </select>
+          </label>
+
+          <label id="maxLabel">Places to visit: <span id="maxVal">8</span>
+            <input type="range" id="maxCards" min="3" max="15" value="8" step="1" />
+          </label>
+
+          <button type="submit" id="go">Find spots</button>
+        </form>
+
+        <div id="status" class="status hidden"></div>
+        <div id="progressLog" class="progress-log hidden"></div>
+      </aside>
+
+      <!-- ── Right: results ────────────────────────────────────────────── -->
+      <main class="results-panel">
+        <div id="results"></div>
+        <div id="empty" class="empty-state">
+          <div class="empty-icon">🗺️</div>
+          <p>Fill the form and click <strong>Find spots</strong>.<br/>MapTree will navigate Google Maps, visit each place, read their menus and send everything to Gemini for ranking.</p>
+        </div>
+      </main>
+
+    </div>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

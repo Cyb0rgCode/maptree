@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>MapTree Settings</title>
+    <style>
+      body { width: 420px; }
+      .hint { color: var(--muted); font-size: 11px; margin: 3px 0 0; line-height: 1.5; }
+      #saved { color: var(--accent-dark); font-weight: 600; margin-top: 8px; }
+      h2 { font-size: 15px; margin: 0 0 12px; }
+
+      /* dark mode vars for options page */
+      html[data-theme="dark"] {
+        --bg: #0d1117; --fg: #e2e8f0; --muted: #8b9ab0;
+        --accent: #4ade80; --accent-dark: #86efac; --accent-light: #14532d;
+        --border: #1e2d3d;
+      }
+      html[data-theme="dark"] body { background: var(--bg); color: var(--fg); }
+      html[data-theme="dark"] input, html[data-theme="dark"] select {
+        background: #1a2235; color: var(--fg); border-color: var(--border);
+        color-scheme: dark;
+      }
+      html[data-theme="dark"] a { color: var(--accent); }
+      html[data-theme="dark"] code { background: #1e2d3d; color: var(--accent-dark); border-radius: 3px; padding: 1px 4px; }
+    </style>
+  </head>
+  <body>
+    <header><h1>🌳 MapTree Settings</h1></header>
+
+    <h2>Gemini API</h2>
+
+    <label>
+      API key
+      <input type="password" id="apiKey" placeholder="AIza…" />
+    </label>
+    <p class="hint">
+      Free key at
+      <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>.
+      Stored locally in your browser — never sent anywhere except Gemini.
+    </p>
+
+    <label>
+      Model
+      <input type="text" id="model" placeholder="gemini-2.5-flash" />
+    </label>
+    <p class="hint">
+      Default: <code>gemini-2.5-flash</code>.
+      Free tier gives 20 requests/day — each MapTree run = 1 request
+      (the scraping is done locally, only the final analysis hits Gemini).
+    </p>
+
+    <button id="save" style="
+      margin-top:14px;width:100%;padding:9px;
+      background:var(--accent);color:#fff;border:none;
+      border-radius:8px;font-weight:600;cursor:pointer;font-size:14px;">
+      Save
+    </button>
+    <p id="saved"></p>
+
+    <script src="options.js"></script>
+  </body>
+</html>
